@@ -1,0 +1,238 @@
+<title>Tablero de Deserción UTMACH</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Tablero institucional: franja de marca, filtros fijos arriba, resumen primero y detalle después. Tema claro único (sistema UTMACH/DTDA, auditado solo en claro). */
+:root{
+  color-scheme:light;
+  --azul:#0C5E9A; --azul-texto:#0A4E80; --navy:#1F3465; --navy-2:#354774; --naranja:#F58037;
+  --fondo:#F6F8FB; --papel:#FFFFFF; --linea:#DCE3EC; --tenue:#EEF2F7; --gris:#5B6B85;
+  --b-sat:#2E7D4F; --b-cuasi:#B8901A; --b-poco:#D9692B; --b-def:#C3313B;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--fondo);color:var(--navy);font:16px/1.5 var(--sans);margin:0}
+.franja{height:6px;background:linear-gradient(90deg,var(--azul) 0 78%,var(--naranja) 78% 100%)}
+.cab{background:var(--papel);border-bottom:1px solid var(--linea)}
+.envoltura{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.cab .envoltura{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+.cab img{height:34px;width:auto}
+.cab .unidad{font-size:.82rem;color:var(--navy-2);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+main.envoltura{padding-block:24px 48px;display:grid;gap:24px}
+.kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--azul-texto);font-weight:700;display:flex;align-items:center;gap:8px}
+.kicker::before{content:"";width:18px;height:3px;background:var(--naranja);display:inline-block}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.15;margin:.3rem 0 .4rem;text-wrap:balance}
+h1 em{font-style:italic;font-weight:500;color:var(--azul-texto)}
+h2{font-family:var(--serif);font-weight:600;font-size:1.3rem;margin:0 0 .25rem;text-wrap:balance}
+.sub{color:var(--navy-2);max-width:70ch;margin:0}
+.aviso{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.85rem;color:var(--gris);align-items:center}
+.etq{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--tenue);color:var(--navy);font-weight:600;font-size:.78rem}
+/* filtros */
+.filtros{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;box-shadow:0 2px 10px rgba(31,52,101,.06)}
+.filtros label{display:grid;gap:2px;font-size:.75rem;font-weight:700;color:var(--navy-2);text-transform:uppercase;letter-spacing:.05em}
+select,input[type=search]{font:inherit;font-size:.95rem;color:var(--navy);background:var(--papel);border:1px solid var(--linea);border-radius:8px;padding:6px 10px;min-width:0}
+input[type=search]{width:220px;max-width:100%}
+.acciones{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+button,.boton{font:inherit;font-size:.88rem;font-weight:600;border-radius:8px;padding:7px 12px;border:1px solid var(--azul);background:var(--papel);color:var(--azul-texto);cursor:pointer}
+button.lleno{background:var(--azul);color:#fff}
+button:hover,.boton:hover{background:var(--tenue)} button.lleno:hover{background:var(--azul-texto)}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
+/* cifras */
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.cifra{background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:14px 16px;display:grid;gap:4px;align-content:start}
+.cifra .n{font-family:var(--serif);font-size:2rem;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.cifra .l{font-size:.85rem;color:var(--navy-2)}
+.cifra .d{font-size:.8rem;color:var(--gris)}
+.principal{border-left:6px solid var(--b-def)}
+/* semáforo */
+.sem{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.82rem;white-space:nowrap}
+.sem::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,#999)}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem}
+/* paneles */
+.rejilla{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.panel{background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:18px;display:grid;gap:10px;align-content:start;min-width:0;grid-column:span 12}
+@media(min-width:900px){.c7{grid-column:span 7}.c5{grid-column:span 5}.c6{grid-column:span 6}}
+.panel>*{min-width:0}
+.panel p{margin:0;color:var(--navy-2);font-size:.92rem;max-width:70ch}
+.nota{font-size:.8rem;color:var(--gris)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--navy-2);font-family:var(--sans);font-size:12px}
+svg .valor{fill:var(--navy);font-weight:700}
+.tabla{overflow-x:auto;border:1px solid var(--linea);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th{background:var(--naranja);color:#fff;text-align:left;font-weight:700;padding:8px 10px;white-space:nowrap}
+th button{all:unset;cursor:pointer} th button:focus-visible{outline:2px solid #fff}
+td{padding:7px 10px;border-top:1px solid var(--linea);vertical-align:top}
+td.num,th.num{text-align:right}
+tr:nth-child(even) td{background:#FAFBFD}
+.vacio{padding:16px;color:var(--gris);text-align:center}
+.pend{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.pend li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem}
+.pend li::before{content:"";flex:none;width:10px;height:10px;margin-top:6px;border:2px solid var(--azul);border-radius:2px}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.ley-g{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.8rem;color:var(--navy-2)}
+.ley-g i{display:inline-block;width:22px;height:0;border-top:3px solid var(--azul);vertical-align:middle;margin-right:6px}
+.ley-g i.d{border-top:2px dashed var(--navy)}
+.fac{display:grid;gap:14px}
+.fac-f{display:grid;gap:4px}
+.fac-n{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:.92rem}
+.fac-t{font-size:.8rem;color:var(--gris)}
+.pista{position:relative;height:18px;background:var(--tenue);border-radius:4px}
+.pista .b{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.pista .ic{position:absolute;top:8px;height:2px;background:var(--navy)}
+.pista .ic::before,.pista .ic::after{content:"";position:absolute;top:-5px;width:2px;height:12px;background:var(--navy)}
+.pista .ic::before{left:0}.pista .ic::after{right:0}
+.pista .est{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--azul)}
+.fac-f.apagada{opacity:.35}
+.barra-a{height:14px;border-radius:7px;background:var(--tenue);overflow:hidden}
+.barra-a span{display:block;height:100%}
+footer{font-size:.8rem;color:var(--gris);border-top:1px solid var(--linea);padding-top:14px;display:grid;gap:4px}
+.toast{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;padding:10px 14px;border-radius:8px;font-size:.9rem;max-width:min(420px,calc(100vw - 32px))}
+@media(prefers-reduced-motion:no-preference){.panel{transition:box-shadow .2s}.panel:hover{box-shadow:0 4px 18px rgba(31,52,101,.07)}}
+</style>
+
+<div class="franja"></div>
+<header class="cab"><div class="envoltura">
+  <img alt="Universidad Técnica de Machala" src="__LOGO__">
+  <span class="unidad">Dirección Estratégica de Transformación Digital de la Academia</span>
+</div></header>
+
+<main class="envoltura" id="app">
+  <section>
+    <div class="kicker">Prototipo · Tablero institucional</div>
+    <h1>Deserción estudiantil de grado,<br><em>de la cohorte a la carrera.</em></h1>
+    <p class="sub" id="intro"></p>
+    <div class="aviso" style="margin-top:10px"><span class="etq" id="corte"></span><span id="fuente"></span></div>
+  </section>
+
+  <div class="filtros" role="search">
+    <label for="f-fac">Facultad<select id="f-fac"><option value="">Todas</option></select></label>
+    <label for="f-banda">Clasificación CACES<select id="f-banda"><option value="">Todas</option></select></label>
+    <label for="f-txt">Carrera<input id="f-txt" type="search" placeholder="Buscar carrera"></label>
+    <div class="acciones">
+      <button id="b-copiar" type="button">Copiar tabla (CSV)</button>
+      <button id="b-csv" type="button">Descargar CSV</button>
+      <label class="boton" for="b-cargar" style="text-transform:none;letter-spacing:0;font-size:.88rem;display:inline-block">Cargar datos nuevos<input id="b-cargar" type="file" accept="application/json,.json" hidden></label>
+    </div>
+  </div>
+
+  <section class="cifras" id="cifras" aria-label="Resumen"></section>
+  <div class="leyenda" id="leyenda" aria-label="Clasificación del CACES"></div>
+
+  <div class="rejilla">
+    <section class="panel c7"><h2>Deserción a dos años por cohorte de ingreso</h2><p>Porcentaje de cada cohorte que ya no está matriculado dos años después de ingresar. La línea continua es el estándar del CACES; la discontinua, el promedio institucional.</p><div id="g-cohortes"></div></section>
+    <section class="panel c5"><h2>Por facultad</h2><p>Tasa a dos años con su margen de incertidumbre (95 %) y el cambio entre las cohortes 2020-2021 y las de 2024.</p><div id="g-fac"></div></section>
+
+    <section class="panel"><h2>Carreras</h2><p id="t-desc">Las carreras se ordenan de mayor a menor deserción. Use los filtros para acotar la lista.</p><div class="tabla"><table id="t-carreras"></table></div><p class="nota">El Indicador 19 es de alcance institucional; por carrera tiene fines diagnósticos. Cada carrera se evalúa con su Indicador 14.</p></section>
+
+    <section class="panel c6"><h2>Momento del abandono</h2><p id="m-desc"></p><div id="g-momento"></div></section>
+    <section class="panel c6"><h2>Alerta de la semana 8</h2><p>La asistencia y la nota del primer parcial permiten marcar en la semana 8 a los estudiantes de primer semestre con mayor riesgo.</p><div id="alerta"></div></section>
+
+    <section class="panel c6"><h2>Características asociadas al riesgo</h2><p>Diferencia en la deserción frente al grupo de comparación, entre estudiantes de la misma carrera y cohorte, en puntos porcentuales.</p><div id="g-factores"></div></section>
+    <section class="panel c6"><h2>Indicador 14 de las carreras con modelo específico</h2><p>Promedio de todas las cohortes y de las dos más recientes, frente al estándar de cada modelo.</p><div class="tabla"><table id="t-i14"></table></div></section>
+
+    <section class="panel"><h2>Lo que el tablero mostrará al conectarse al SIUTMACH</h2><ul class="pend" id="pend"></ul></section>
+  </div>
+
+  <footer id="pie"></footer>
+</main>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script type="application/json" id="datos-incluidos">__DATOS__</script>
+<script>
+const $=s=>document.querySelector(s), fmt=(n,d=1)=>n==null?'—':n.toLocaleString('es-EC',{minimumFractionDigits:d,maximumFractionDigits:d}), ent=n=>n.toLocaleString('es-EC');
+const COLOR={"Satisfactorio":"var(--b-sat)","Cuasi satisfactorio":"var(--b-cuasi)","Poco satisfactorio":"var(--b-poco)","Deficiente":"var(--b-def)","No evaluable":"var(--gris)"};
+let D=null, orden={col:'tasa',asc:false};
+function banda(t){if(t==null)return'No evaluable';for(const b of D.bandas){if(b.hasta==null||t<=b.hasta)return b.nombre}}
+const sem=n=>`<span class="sem" style="--c:${COLOR[n]||'#999'}">${n}</span>`;
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3500)}
+
+function validar(d){const falta=['meta','bandas','estandar','institucional','cohortes','facultades','carreras'].filter(k=>!(k in d));if(falta.length)throw new Error('Al archivo le faltan estos campos: '+falta.join(', '));return d}
+
+function render(){
+  const I=D.institucional, M=D.meta;
+  $('#intro').textContent=`${M.indicador}. Corte ${M.corte}, cohortes ${M.cohortes}.`;
+  $('#corte').textContent=`Datos actualizados: ${M.actualizado}`;
+  $('#fuente').textContent=`Fuente: ${M.fuente}`;
+  // filtros
+  const fsel=$('#f-fac'), bsel=$('#f-banda'), fv=fsel.value, bv=bsel.value;
+  fsel.innerHTML='<option value="">Todas</option>'+D.facultades.map(f=>`<option>${f.facultad}</option>`).join(''); fsel.value=fv;
+  bsel.innerHTML='<option value="">Todas</option>'+[...D.bandas.map(b=>b.nombre),'No evaluable'].map(b=>`<option>${b}</option>`).join(''); bsel.value=bv;
+  $('#leyenda').innerHTML=D.bandas.map((b,i)=>sem(b.nombre)+`<span class="nota">${i==0?'hasta '+b.hasta+' %':b.hasta==null?'más de '+D.bandas[i-1].hasta+' %':'más de '+D.bandas[i-1].hasta+' % y hasta '+b.hasta+' %'}</span>`).join('');
+  const bI=banda(I.tasa), A=D.alerta;
+  $('#cifras').innerHTML=`
+   <div class="cifra principal" style="border-left-color:${COLOR[bI]}"><span class="l">Deserción institucional de segundo año</span><span class="n">${fmt(I.tasa,2)} %</span>${sem(bI)}<span class="d">Margen: ${fmt(I.ic[0],2)} a ${fmt(I.ic[1],2)} %</span></div>
+   <div class="cifra"><span class="l">Estándar del CACES</span><span class="n">${D.estandar} %</span><span class="d">o menos. Brecha actual: ${fmt(I.tasa-D.estandar,1)} puntos</span></div>
+   <div class="cifra"><span class="l">Estudiantes evaluados</span><span class="n">${ent(I.evaluados)}</span><span class="d">${D.cohortes.length} cohortes con dos años cumplidos</span></div>
+   ${I.titulacion?`<div class="cifra"><span class="l">Titulación (carrera + 1 año)</span><span class="n">${fmt(I.titulacion.tasa,2)} %</span><span class="d">Estándar ${I.titulacion.estandar} %. ${I.titulacion.nota||''}</span></div>`:''}
+   ${A?`<div class="cifra"><span class="l">Con alerta en la semana ${A.semana}</span><span class="n">${Math.round(100*A.con_alerta.abandonan/A.con_alerta.total)} de 100</span><span class="d">abandonan, frente a ${Math.round(100*A.sin_alerta.abandonan/A.sin_alerta.total)} de 100 sin alerta</span></div>`:''}`;
+  gCohortes(); gFac(); tCarreras(); gMomento(); alerta(); gFactores(); tI14();
+  $('#pend').innerHTML=(D.pendiente_datos||[]).map(x=>`<li>${x}</li>`).join('');
+  $('#pie').innerHTML=`<span>${M.nota||''}</span><span>Contrato de datos, versión ${M.version_contrato}. Prototipo de la DTDA para la Dirección de Trayectoria y Gestión Académica Estudiantil y la DTIC.</span>`;
+}
+
+function gCohortes(){
+  const C=D.cohortes, W=640,H=280,m={l:36,r:10,t:16,b:44}, max=Math.max(40,Math.ceil(Math.max(...C.map(c=>c.tasa))/5)*5+5);
+  const x=i=>m.l+i*(W-m.l-m.r)/C.length, bw=(W-m.l-m.r)/C.length*0.68, y=v=>m.t+(H-m.t-m.b)*(1-v/max);
+  const prom=D.institucional.tasa; let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Deserción a dos años por cohorte">`;
+  for(let v=0;v<=max;v+=10)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--tenue)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  C.forEach((c,i)=>{const cx=x(i)+((W-m.l-m.r)/C.length-bw)/2;s+=`<rect x="${cx}" y="${y(c.tasa)}" width="${bw}" height="${y(0)-y(c.tasa)}" rx="3" fill="${COLOR[banda(c.tasa)]}"><title>Cohorte ${c.cohorte}: ${fmt(c.tasa)} % (${banda(c.tasa)})</title></rect><text class="valor" x="${cx+bw/2}" y="${y(c.tasa)-5}" text-anchor="middle">${fmt(c.tasa)}</text><text x="${cx+bw/2}" y="${H-m.b+16}" text-anchor="middle">${c.cohorte}</text>`});
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(D.estandar)}" y2="${y(D.estandar)}" stroke="var(--azul)" stroke-width="2.5"/>`;
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(prom)}" y2="${y(prom)}" stroke="var(--navy)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  s+=`<text x="${(W)/2}" y="${H-6}" text-anchor="middle">Cohorte de ingreso</text></svg>`; $('#g-cohortes').innerHTML=s+`<div class="ley-g"><span><i></i>Estándar del CACES: ${D.estandar} % o menos</span><span><i class="d"></i>Promedio institucional: ${fmt(prom,2)} %</span></div>`;
+}
+function gFac(){
+  const F=[...D.facultades].sort((a,b)=>b.tasa-a.tasa), sel=$('#f-fac').value, max=Math.ceil(Math.max(...F.map(f=>f.ic?f.ic[1]:f.tasa))/10)*10, pc=v=>100*v/max;
+  $('#g-fac').innerHTML='<div class="fac">'+F.map(f=>{const t=f.tendencia, sc=t&&t.ic&&t.ic[0]<0&&t.ic[1]>0;
+    return `<div class="fac-f${sel&&sel!==f.facultad?' apagada':''}"><div class="fac-n"><span>${f.facultad}</span><span>${fmt(f.tasa,2)} % ${sem(banda(f.tasa)).replace(/>[^<]+<\/span>$/,'></span>')}</span></div>
+    <div class="pista" title="${f.facultad}: ${fmt(f.tasa,2)} %"><span class="b" style="width:${pc(f.tasa)}%;background:${COLOR[banda(f.tasa)]}"></span>${f.ic?`<span class="ic" style="left:${pc(f.ic[0])}%;width:${pc(f.ic[1]-f.ic[0])}%"></span>`:''}<span class="est" style="left:${pc(D.estandar)}%"></span></div>
+    ${t?`<div class="fac-t">${t.cambio>0?'▲ +':'▼ '}${fmt(t.cambio)} puntos (${fmt(t.antes)} % → ${fmt(t.despues)} %)${sc?', sin cambio comprobable':''}</div>`:''}</div>`}).join('')+`</div><div class="ley-g" style="margin-top:8px"><span><i></i>Estándar ${D.estandar} %</span><span>Escala de 0 a ${max} %</span></div>`;
+}
+function filas(){const fv=$('#f-fac').value,bv=$('#f-banda').value,q=$('#f-txt').value.trim().toLowerCase();
+  return D.carreras.map(c=>({...c,banda:c.clasificacion||banda(c.tasa)})).filter(c=>(!fv||c.facultad===fv)&&(!bv||c.banda===bv)&&(!q||c.carrera.toLowerCase().includes(q)))
+   .sort((a,b)=>{const k=orden.col,va=a[k],vb=b[k];return (typeof va==='string'?va.localeCompare(vb,'es'):va-vb)*(orden.asc?1:-1)})}
+function tCarreras(){const R=filas(), cols=[['carrera','Carrera'],['facultad','Facultad'],['tasa','Deserción a 2 años','num'],['ic','Margen (95 %)','num'],['evaluados','Evaluados','num'],['cohortes','Cohortes','num'],['banda','Clasificación']];
+  let h='<thead><tr>'+cols.map(([k,t,c])=>`<th class="${c||''}" scope="col">${k==='ic'?t:`<button type="button" data-col="${k}">${t}${orden.col===k?(orden.asc?' ▲':' ▼'):''}</button>`}</th>`).join('')+'</tr></thead><tbody>';
+  h+=R.length?R.map(c=>`<tr><td>${c.carrera}</td><td>${c.facultad}</td><td class="num"><strong>${fmt(c.tasa)} %</strong></td><td class="num">${c.ic?fmt(c.ic[0])+' a '+fmt(c.ic[1]):'no fiable'}</td><td class="num">${ent(c.evaluados)}</td><td class="num">${c.cohortes}</td><td>${sem(c.banda)}</td></tr>`).join(''):`<tr><td colspan="7" class="vacio">Ninguna carrera cumple los filtros elegidos. Quite un filtro para ver más resultados.</td></tr>`;
+  $('#t-carreras').innerHTML=h+'</tbody>';
+  $('#t-desc').textContent=`${R.length} de ${D.carreras.length} carreras. ${R.filter(c=>c.banda==='Deficiente').length} en Deficiente. Toque un encabezado para ordenar.`;
+  $('#t-carreras').querySelectorAll('th button').forEach(b=>b.onclick=()=>{const k=b.dataset.col;orden={col:k,asc:orden.col===k?!orden.asc:(k==='carrera'||k==='facultad')};tCarreras()});
+}
+function gMomento(){const Mo=D.momento;if(!Mo){$('#g-momento').innerHTML='<p class="nota">Sin datos en este archivo.</p>';return}
+  $('#m-desc').textContent=`El ${fmt(Mo.primer_anio)} % de quienes desertan lo hace en el primer año, y el ${fmt(Mo.no_aprueba_segundo_nivel)} % no llega a aprobar el segundo nivel. Riesgo de abandono en cada semestre:`;
+  const R=Mo.riesgo_semestre,W=520,H=210,m={l:34,r:8,t:18,b:30},max=12,x=i=>m.l+i*(W-m.l-m.r)/R.length,bw=(W-m.l-m.r)/R.length*.6,y=v=>m.t+(H-m.t-m.b)*(1-v/max);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Riesgo de abandono por semestre">`;
+  for(let v=0;v<=max;v+=4)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--tenue)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v} %</text>`;
+  R.forEach((r,i)=>{const cx=x(i)+((W-m.l-m.r)/R.length-bw)/2;s+=`<rect x="${cx}" y="${y(r.riesgo)}" width="${bw}" height="${y(0)-y(r.riesgo)}" rx="3" fill="${i==0?'var(--b-def)':'var(--azul)'}"/><text class="valor" x="${cx+bw/2}" y="${y(r.riesgo)-5}" text-anchor="middle">${r.menor_que?'< ':''}${fmt(r.riesgo)} %</text><text x="${cx+bw/2}" y="${H-10}" text-anchor="middle">${r.semestre}</text>`});
+  $('#g-momento').innerHTML=s+'</svg>';
+}
+function alerta(){const A=D.alerta;if(!A){$('#alerta').innerHTML='<p class="nota">Sin datos en este archivo.</p>';return}
+  const p1=100*A.con_alerta.abandonan/A.con_alerta.total,p2=100*A.sin_alerta.abandonan/A.sin_alerta.total;
+  $('#alerta').innerHTML=`<div class="dos">
+   <div class="cifra"><span class="l">Con alerta</span><span class="n" style="color:var(--b-def)">${fmt(p1,0)} %</span><div class="barra-a"><span style="width:${p1}%;background:var(--b-def)"></span></div><span class="d">${ent(A.con_alerta.abandonan)} de ${ent(A.con_alerta.total)} abandonaron</span></div>
+   <div class="cifra"><span class="l">Sin alerta</span><span class="n">${fmt(p2,0)} %</span><div class="barra-a"><span style="width:${p2}%;background:var(--azul)"></span></div><span class="d">${ent(A.sin_alerta.abandonan)} de ${ent(A.sin_alerta.total)} abandonaron</span></div></div>
+   <div class="tabla"><table><thead><tr><th>Si se acompaña al…</th><th class="num">Estudiantes por período</th><th class="num">De 10, abandonarían sin ayuda</th><th class="num">Abandonos alcanzados</th></tr></thead><tbody>${A.capacidad.map(c=>`<tr><td>${c[0]} con mayor riesgo</td><td class="num">unos ${c[1]}</td><td class="num">${c[2]}</td><td class="num">${c[3]} %</td></tr>`).join('')}</tbody></table></div>
+   <p class="nota">Estudiantes de ${A.cohortes}. La alerta orienta el acompañamiento; ninguna decisión sobre un estudiante se toma solo con ella (LOPDP, art. 20).</p>`;
+}
+function gFactores(){const F=D.factores;if(!F){$('#g-factores').innerHTML='';return}
+  const W=520,rh=40,lx=8,H=F.length*rh+24,max=25,x0=250,x=v=>x0+(W-x0-16)*v/max;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Características asociadas al riesgo">`;
+  for(let v=0;v<=max;v+=5)s+=`<line x1="${x(v)}" x2="${x(v)}" y1="0" y2="${H-20}" stroke="var(--tenue)"/><text x="${x(v)}" y="${H-6}" text-anchor="middle">+${v}</text>`;
+  F.forEach((f,i)=>{const yy=i*rh, et=f[0].length>36?f[0].replace(/ \(/,'\n('):f[0], [a,b]=et.split('\n');
+    s+=`<text x="${lx}" y="${yy+(b?15:21)}" style="fill:var(--navy);font-weight:600">${a}</text>${b?`<text x="${lx}" y="${yy+30}">${b}</text>`:''}<rect x="${x(0)}" y="${yy+10}" width="${x(f[1])-x(0)}" height="16" rx="3" fill="var(--azul)"/><line x1="${x(f[2][0])}" x2="${x(f[2][1])}" y1="${yy+18}" y2="${yy+18}" stroke="var(--navy)" stroke-width="1.5"/><text class="valor" x="${Math.min(x(f[2][1])+6,W-34)}" y="${yy+22}">+${fmt(f[1])}</text>`});
+  $('#g-factores').innerHTML=s+'</svg><p class="nota">El tipo de colegio (fiscal, particular o fiscomisional) no muestra diferencia.</p>';
+}
+function tI14(){const I=D.indicador14;if(!I){$('#t-i14').innerHTML='';return}
+  const cl=(v,e)=>v<=e?'Satisfactorio':v<=e+5?'Cuasi satisfactorio':'Deficiente';
+  $('#t-i14').innerHTML='<thead><tr><th>Carrera</th><th class="num">Promedio</th><th class="num">Dos más recientes</th><th>Situación actual</th></tr></thead><tbody>'+I.map(g=>`<tr><td colspan="4" style="background:var(--tenue);font-weight:700">${g.campo} · estándar ${g.estandar} % o menos</td></tr>`+g.carreras.map(c=>`<tr><td>${c[0]}</td><td class="num">${fmt(c[1])} %</td><td class="num"><strong>${fmt(c[2])} %</strong></td><td>${c[2]<=g.estandar?sem('Satisfactorio').replace('Satisfactorio','Cumple'):sem('Deficiente').replace('Deficiente','Sobre el estándar')}</td></tr>`).join('')).join('')+'</tbody>';
+}
+function csv(){const R=filas(),q=v=>`"${String(v).replace(/"/g,'""')}"`;return ['carrera,facultad,tasa_2_anios,ic_inf,ic_sup,evaluados,cohortes,clasificacion'].concat(R.map(c=>[q(c.carrera),q(c.facultad),c.tasa,c.ic?c.ic[0]:'',c.ic?c.ic[1]:'',c.evaluados,c.cohortes,q(c.banda)].join(','))).join('\n')}
+
+$('#f-fac').onchange=()=>{tCarreras();gFac()}; $('#f-banda').onchange=tCarreras; $('#f-txt').oninput=tCarreras;
+$('#b-copiar').onclick=async()=>{try{await navigator.clipboard.writeText(csv());toast('Tabla copiada. Péguela en una hoja de cálculo.')}catch(e){toast('El navegador no permitió copiar. Use «Descargar CSV».')}};
+$('#b-csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv()],{type:'text/csv'}));a.download='desercion_carreras.csv';a.click();toast('Si la descarga no empieza, use «Copiar tabla».')};
+$('#b-cargar').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{D=validar(JSON.parse(r.result));render();toast(`Datos cargados: ${f.name}`)}catch(err){toast('No se pudo leer el archivo. '+err.message)}};r.readAsText(f);e.target.value=''};
+
+(async()=>{try{const r=await fetch('datos.json',{cache:'no-store'});if(!r.ok)throw 0;D=validar(await r.json())}catch(e){D=validar(JSON.parse($('#datos-incluidos').textContent))}render()})();
+</script>

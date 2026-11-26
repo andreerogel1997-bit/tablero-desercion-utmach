@@ -1,0 +1,722 @@
+{
+ "meta": {
+  "titulo": "Deserción estudiantil de grado",
+  "indicador": "Indicador 19, tasa de deserción institucional de segundo año (MEEUEP 2023, Res. 141-SO-29-CACES-2023)",
+  "corte": "2026-2",
+  "cohortes": "2020-1 a 2024-2",
+  "fuente": "Diagnóstico de deserción de la DTDA, corte 2026-2 (cifras agregadas)",
+  "actualizado": "2026-11-26",
+  "version_contrato": 1,
+  "nota": "Prototipo con cifras agregadas. No contiene datos personales. Para actualizar, reemplace este archivo con la misma estructura."
+ },
+ "bandas": [
+  {
+   "nombre": "Satisfactorio",
+   "hasta": 14
+  },
+  {
+   "nombre": "Cuasi satisfactorio",
+   "hasta": 18
+  },
+  {
+   "nombre": "Poco satisfactorio",
+   "hasta": 23
+  },
+  {
+   "nombre": "Deficiente",
+   "hasta": null
+  }
+ ],
+ "estandar": 14,
+ "institucional": {
+  "tasa": 26.19,
+  "ic": [
+   23.55,
+   28.84
+  ],
+  "evaluados": 18182,
+  "poblacion": 29110,
+  "titulacion": {
+   "tasa": 57.61,
+   "ic": [
+    56.26,
+    58.94
+   ],
+   "estandar": 50,
+   "nota": "Cota superior: la base no tiene fecha de grado."
+  }
+ },
+ "cohortes": [
+  {
+   "cohorte": "2020-1",
+   "tasa": 23.7
+  },
+  {
+   "cohorte": "2020-2",
+   "tasa": 23.5
+  },
+  {
+   "cohorte": "2021-1",
+   "tasa": 26.4
+  },
+  {
+   "cohorte": "2021-2",
+   "tasa": 32.5
+  },
+  {
+   "cohorte": "2022-1",
+   "tasa": 25.0
+  },
+  {
+   "cohorte": "2022-2",
+   "tasa": 31.6
+  },
+  {
+   "cohorte": "2023-1",
+   "tasa": 25.1
+  },
+  {
+   "cohorte": "2023-2",
+   "tasa": 28.6
+  },
+  {
+   "cohorte": "2024-1",
+   "tasa": 20.8
+  },
+  {
+   "cohorte": "2024-2",
+   "tasa": 24.8
+  }
+ ],
+ "facultades": [
+  {
+   "facultad": "Ciencias Agropecuarias",
+   "evaluados": 2389,
+   "tasa": 36.41,
+   "ic": [
+    32.63,
+    40.19
+   ],
+   "tendencia": {
+    "antes": 40.3,
+    "despues": 30.1,
+    "cambio": -10.2,
+    "ic": [
+     -15.4,
+     -5.1
+    ]
+   },
+   "titulacion": 25.2
+  },
+  {
+   "facultad": "Ciencias Empresariales",
+   "evaluados": 5766,
+   "tasa": 31.05,
+   "ic": [
+    27.56,
+    34.55
+   ],
+   "tendencia": {
+    "antes": 29.0,
+    "despues": 30.1,
+    "cambio": 1.1,
+    "ic": [
+     -2.0,
+     4.1
+    ]
+   },
+   "titulacion": 56.77
+  },
+  {
+   "facultad": "Ingeniería Civil",
+   "evaluados": 1951,
+   "tasa": 30.19,
+   "ic": [
+    23.84,
+    36.54
+   ],
+   "tendencia": {
+    "antes": 35.5,
+    "despues": 22.8,
+    "cambio": -12.7,
+    "ic": [
+     -17.9,
+     -7.6
+    ]
+   },
+   "titulacion": 34.3
+  },
+  {
+   "facultad": "Ciencias Sociales",
+   "evaluados": 4761,
+   "tasa": 19.56,
+   "ic": [
+    16.88,
+    22.24
+   ],
+   "tendencia": {
+    "antes": 20.4,
+    "despues": 16.8,
+    "cambio": -3.5,
+    "ic": [
+     -6.3,
+     -0.7
+    ]
+   },
+   "titulacion": 67.93
+  },
+  {
+   "facultad": "Ciencias Químicas y de la Salud",
+   "evaluados": 3315,
+   "tasa": 18.08,
+   "ic": [
+    14.43,
+    21.73
+   ],
+   "tendencia": {
+    "antes": 18.7,
+    "despues": 13.2,
+    "cambio": -5.5,
+    "ic": [
+     -8.8,
+     -2.2
+    ]
+   },
+   "titulacion": 65.0
+  }
+ ],
+ "carreras": [
+  {
+   "carrera": "Turismo",
+   "facultad": "Ciencias Empresariales",
+   "evaluados": 606,
+   "cohortes": 10,
+   "tasa": 44.3,
+   "ic": [
+    36.6,
+    52.0
+   ],
+   "clasificacion": "Deficiente"
+  },
+  {
+   "carrera": "Finanzas y Negocios Digitales",
+   "facultad": "Ciencias Empresariales",
+   "evaluados": 324,
+   "cohortes": 2,
+   "tasa": 41.1,
+   "ic": null,
+   "clasificacion": "No evaluable"
+  },
+  {
+   "carrera": "Acuicultura",
+   "facultad": "Ciencias Agropecuarias",
+   "evaluados": 794,
+   "cohortes": 10,
+   "tasa": 40.0,
+   "ic": [
+    33.6,
+    46.4
+   ],
+   "clasificacion": "Deficiente"
+  },
+  {
+   "carrera": "Agronomía",
+   "facultad": "Ciencias Agropecuarias",
+   "evaluados": 797,
+   "cohortes": 10,
+   "tasa": 38.9,
+   "ic": [
+    32.0,
+    45.9
+   ],
+   "clasificacion": "Deficiente"
+  },
+  {
+   "carrera": "Administración de Empresas",
+   "facultad": "Ciencias Empresariales",
+   "evaluados": 1140,
+   "cohortes": 10,
+   "tasa": 35.8,
+   "ic": [
+    29.6,
+    41.9
+   ],
+   "clasificacion": "Deficiente"
+  },
+  {
+   "carrera": "Ingeniería Ambiental",
+   "facultad": "Ingeniería Civil",
+   "evaluados": 564,
+   "cohortes": 10,
+   "tasa": 32.9,
+   "ic": [
+    24.4,
+    41.3
+   ],
+   "clasificacion": "Deficiente"
+  },
+  {
+   "carrera": "Mercadotecnia",
+   "facultad": "Ciencias Empresariales",
+   "evaluados": 790,
+   "cohortes": 10,
+   "tasa": 32.1,
+   "ic": [
+    25.1,
+    39.1
+   ],
+   "clasificacion": "Deficiente"
+  },
+  {
+   "carrera": "Alimentos",
+   "facultad": "Ciencias Químicas y de la Salud",
+   "evaluados": 457,
+   "cohortes": 10,
+   "tasa": 31.2,
+   "ic": [
+    24.2,
+    38.2
+   ],
+   "clasificacion": "Deficiente"
+  },
+  {
+   "carrera": "Tecnologías de la Información",
+   "facultad": "Ingeniería Civil",
+   "evaluados": 737,
+   "cohortes": 10,
+   "tasa": 30.9,
+   "ic": [
+    24.3,
+    37.6
+   ],
+   "clasificacion": "Deficiente"
+  },
+  {
+   "carrera": "Comercio Exterior",
+   "facultad": "Ciencias Empresariales",
+   "evaluados": 874,
+   "cohortes": 10,
+   "tasa": 30.6,
+   "ic": [
+    25.4,
+    35.9
+   ],
+   "clasificacion": "Deficiente"
+  },
+  {
+   "carrera": "Medicina Veterinaria",
+   "facultad": "Ciencias Agropecuarias",
+   "evaluados": 798,
+   "cohortes": 10,
+   "tasa": 30.5,
+   "ic": [
+    26.8,
+    34.3
+   ],
+   "clasificacion": "Deficiente"
+  },
+  {
+   "carrera": "Artes Plásticas",
+   "facultad": "Ciencias Sociales",
+   "evaluados": 294,
+   "cohortes": 10,
+   "tasa": 27.9,
+   "ic": [
+    20.0,
+    35.9
+   ],
+   "clasificacion": "Deficiente"
+  },
+  {
+   "carrera": "Ingeniería Química",
+   "facultad": "Ciencias Químicas y de la Salud",
+   "evaluados": 498,
+   "cohortes": 10,
+   "tasa": 27.8,
+   "ic": [
+    17.8,
+    37.9
+   ],
+   "clasificacion": "Deficiente"
+  },
+  {
+   "carrera": "Ingeniería Civil",
+   "facultad": "Ingeniería Civil",
+   "evaluados": 650,
+   "cohortes": 10,
+   "tasa": 27.0,
+   "ic": [
+    21.0,
+    33.0
+   ],
+   "clasificacion": "Deficiente"
+  },
+  {
+   "carrera": "Sociología",
+   "facultad": "Ciencias Sociales",
+   "evaluados": 326,
+   "cohortes": 10,
+   "tasa": 23.8,
+   "ic": [
+    18.2,
+    29.4
+   ],
+   "clasificacion": "Deficiente"
+  },
+  {
+   "carrera": "Comunicación",
+   "facultad": "Ciencias Sociales",
+   "evaluados": 292,
+   "cohortes": 10,
+   "tasa": 23.6,
+   "ic": [
+    16.0,
+    31.2
+   ],
+   "clasificacion": "Deficiente"
+  },
+  {
+   "carrera": "Contabilidad y Auditoría",
+   "facultad": "Ciencias Empresariales",
+   "evaluados": 1197,
+   "cohortes": 10,
+   "tasa": 22.6,
+   "ic": [
+    19.3,
+    26.0
+   ],
+   "clasificacion": "Poco satisfactorio"
+  },
+  {
+   "carrera": "Educación Inicial",
+   "facultad": "Ciencias Sociales",
+   "evaluados": 403,
+   "cohortes": 10,
+   "tasa": 22.1,
+   "ic": [
+    14.8,
+    29.3
+   ],
+   "clasificacion": "Poco satisfactorio"
+  },
+  {
+   "carrera": "Economía",
+   "facultad": "Ciencias Empresariales",
+   "evaluados": 835,
+   "cohortes": 10,
+   "tasa": 21.7,
+   "ic": [
+    17.1,
+    26.4
+   ],
+   "clasificacion": "Poco satisfactorio"
+  },
+  {
+   "carrera": "Pedagogía de las Ciencias Experimentales",
+   "facultad": "Ciencias Sociales",
+   "evaluados": 551,
+   "cohortes": 10,
+   "tasa": 21.4,
+   "ic": [
+    17.9,
+    24.9
+   ],
+   "clasificacion": "Poco satisfactorio"
+  },
+  {
+   "carrera": "Trabajo Social",
+   "facultad": "Ciencias Sociales",
+   "evaluados": 331,
+   "cohortes": 10,
+   "tasa": 21.3,
+   "ic": [
+    15.4,
+    27.3
+   ],
+   "clasificacion": "Poco satisfactorio"
+  },
+  {
+   "carrera": "Pedagogía de la Actividad Física y Deporte",
+   "facultad": "Ciencias Sociales",
+   "evaluados": 365,
+   "cohortes": 10,
+   "tasa": 19.4,
+   "ic": [
+    12.3,
+    26.4
+   ],
+   "clasificacion": "Poco satisfactorio"
+  },
+  {
+   "carrera": "Pedagogía de los Idiomas Nacionales y Extranjeros",
+   "facultad": "Ciencias Sociales",
+   "evaluados": 328,
+   "cohortes": 10,
+   "tasa": 17.2,
+   "ic": [
+    14.7,
+    19.8
+   ],
+   "clasificacion": "Cuasi satisfactorio"
+  },
+  {
+   "carrera": "Educación Básica",
+   "facultad": "Ciencias Sociales",
+   "evaluados": 738,
+   "cohortes": 10,
+   "tasa": 17.2,
+   "ic": [
+    13.5,
+    20.9
+   ],
+   "clasificacion": "Cuasi satisfactorio"
+  },
+  {
+   "carrera": "Bioquímica y Farmacia",
+   "facultad": "Ciencias Químicas y de la Salud",
+   "evaluados": 586,
+   "cohortes": 10,
+   "tasa": 15.7,
+   "ic": [
+    9.7,
+    21.6
+   ],
+   "clasificacion": "Cuasi satisfactorio"
+  },
+  {
+   "carrera": "Medicina",
+   "facultad": "Ciencias Químicas y de la Salud",
+   "evaluados": 595,
+   "cohortes": 10,
+   "tasa": 14.6,
+   "ic": [
+    9.9,
+    19.2
+   ],
+   "clasificacion": "Cuasi satisfactorio"
+  },
+  {
+   "carrera": "Derecho",
+   "facultad": "Ciencias Sociales",
+   "evaluados": 765,
+   "cohortes": 10,
+   "tasa": 13.9,
+   "ic": [
+    8.7,
+    19.0
+   ],
+   "clasificacion": "Satisfactorio"
+  },
+  {
+   "carrera": "Enfermería",
+   "facultad": "Ciencias Químicas y de la Salud",
+   "evaluados": 850,
+   "cohortes": 10,
+   "tasa": 13.3,
+   "ic": [
+    9.0,
+    17.6
+   ],
+   "clasificacion": "Satisfactorio"
+  },
+  {
+   "carrera": "Psicología Clínica",
+   "facultad": "Ciencias Químicas y de la Salud",
+   "evaluados": 329,
+   "cohortes": 10,
+   "tasa": 11.0,
+   "ic": [
+    8.2,
+    13.7
+   ],
+   "clasificacion": "Satisfactorio"
+  },
+  {
+   "carrera": "Psicopedagogía",
+   "facultad": "Ciencias Sociales",
+   "evaluados": 368,
+   "cohortes": 10,
+   "tasa": 7.4,
+   "ic": [
+    5.0,
+    9.8
+   ],
+   "clasificacion": "Satisfactorio"
+  }
+ ],
+ "indicador14": [
+  {
+   "campo": "Administración y Derecho",
+   "estandar": 18,
+   "carreras": [
+    [
+     "Derecho",
+     13.9,
+     16.4
+    ],
+    [
+     "Contabilidad y Auditoría",
+     22.8,
+     22.7
+    ],
+    [
+     "Comercio Exterior",
+     31.0,
+     19.3
+    ],
+    [
+     "Mercadotecnia",
+     32.5,
+     35.1
+    ],
+    [
+     "Administración de Empresas",
+     36.4,
+     30.9
+    ],
+    [
+     "Finanzas y Negocios Digitales",
+     42.3,
+     42.3
+    ]
+   ]
+  },
+  {
+   "campo": "Salud y Bienestar",
+   "estandar": 20,
+   "carreras": [
+    [
+     "Psicología Clínica",
+     11.5,
+     7.5
+    ],
+    [
+     "Bioquímica y Farmacia",
+     20.2,
+     19.6
+    ],
+    [
+     "Enfermería",
+     21.2,
+     6.1
+    ],
+    [
+     "Medicina",
+     21.2,
+     23.4
+    ],
+    [
+     "Trabajo Social",
+     21.6,
+     19.1
+    ]
+   ]
+  }
+ ],
+ "momento": {
+  "riesgo_semestre": [
+   {
+    "semestre": "1.º",
+    "riesgo": 10.9
+   },
+   {
+    "semestre": "2.º",
+    "riesgo": 6.4
+   },
+   {
+    "semestre": "3.º",
+    "riesgo": 4.1
+   },
+   {
+    "semestre": "4.º",
+    "riesgo": 4.1
+   },
+   {
+    "semestre": "5.º en adelante",
+    "riesgo": 3.0,
+    "menor_que": true
+   }
+  ],
+  "primer_anio": 55.7,
+  "no_aprueba_segundo_nivel": 67.9
+ },
+ "factores": [
+  [
+   "Ingreso con 25 años o más (frente a 17 o menos)",
+   18.1,
+   [
+    13.9,
+    22.2
+   ]
+  ],
+  [
+   "Grupo socioeconómico D (frente a B)",
+   13.2,
+   [
+    10.2,
+    16.3
+   ]
+  ],
+  [
+   "Jornada nocturna (frente a diurna)",
+   8.0,
+   [
+    5.6,
+    10.5
+   ]
+  ],
+  [
+   "Trabajo durante los estudios",
+   7.0,
+   [
+    4.7,
+    9.3
+   ]
+  ],
+  [
+   "Sexo masculino (frente a femenino)",
+   3.4,
+   [
+    1.3,
+    5.4
+   ]
+  ]
+ ],
+ "alerta": {
+  "semana": 8,
+  "con_alerta": {
+   "total": 3474,
+   "abandonan": 2248
+  },
+  "sin_alerta": {
+   "total": 17343,
+   "abandonan": 2573
+  },
+  "cohortes": "primer semestre, 2020-1 a 2025-1",
+  "capacidad": [
+   [
+    "10 %",
+    223,
+    8,
+    36
+   ],
+   [
+    "15 %",
+    335,
+    7,
+    46
+   ],
+   [
+    "20 %",
+    447,
+    6,
+    54
+   ]
+  ]
+ },
+ "pendiente_datos": [
+  "Serie histórica de matrícula por período, nivel y modalidad (SIUTMACH)",
+  "Semáforo por estudiante: requiere acceso al SIUTMACH y evaluación de impacto en protección de datos (LOPDP, art. 20)",
+  "Motivo de retiro y contactos del acompañamiento: aún no se registran"
+ ]
+}
