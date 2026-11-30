@@ -70,6 +70,7 @@ svg text{fill:var(--navy-2);font-family:var(--sans);font-size:12px}
 .panel p,.sub{text-align:left}
 svg .valor{fill:var(--navy);font-weight:700}
 svg .halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.tabla:focus-visible{outline:3px solid var(--celeste);outline-offset:2px}
 .tabla{overflow-x:auto;border:1px solid var(--linea);border-radius:8px}
 table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
 th{background:var(--azul-texto);color:#fff;text-align:left;font-weight:700;padding:8px 10px;white-space:nowrap}
@@ -133,19 +134,19 @@ footer{font-size:.8rem;color:var(--gris);border-top:1px solid var(--linea);paddi
 
   <section class="cifras" id="cifras" aria-label="Resumen"></section>
   <div class="leyenda" id="leyenda" aria-label="Bandas del CACES"></div>
-  <section class="panel" id="alcance-p"><h2>Alcance de este prototipo frente al pedido</h2><div class="tabla"><table id="t-alcance"></table></div></section>
+  <section class="panel" id="alcance-p"><h2>Alcance de este prototipo frente al pedido</h2><div class="tabla" tabindex="0" role="region" aria-label="Tabla con desplazamiento"><table id="t-alcance"></table></div></section>
 
   <div class="rejilla">
     <section class="panel c7"><h2>Deserción a dos años por cohorte de ingreso</h2><p>Porcentaje de cada cohorte que ya no está matriculado dos años después de ingresar. La línea continua es el estándar del CACES; la discontinua, el promedio institucional.</p><div id="g-cohortes"></div></section>
     <section class="panel c5"><h2>Por facultad</h2><p id="fac-d">Tasa a dos años con su margen de incertidumbre (95 %).</p><div id="g-fac"></div></section>
 
-    <section class="panel"><h2>Carreras</h2><p id="t-desc" aria-live="polite">Las carreras se ordenan de mayor a menor deserción. Use los filtros para acotar la lista.</p><div class="tabla"><table id="t-carreras"><caption class="sr-only">Deserción a dos años por carrera</caption></table></div><p class="nota">El Indicador 19 es de alcance institucional; por carrera tiene fines diagnósticos. Cada carrera se evalúa con su Indicador 14.</p></section>
+    <section class="panel"><h2>Carreras</h2><p id="t-desc" aria-live="polite">Las carreras se ordenan de mayor a menor deserción. Use los filtros para acotar la lista.</p><div class="tabla" tabindex="0" role="region" aria-label="Tabla con desplazamiento"><table id="t-carreras"><caption class="sr-only">Deserción a dos años por carrera</caption></table></div><p class="nota">El Indicador 19 es de alcance institucional; por carrera tiene fines diagnósticos. Cada carrera se evalúa con su Indicador 14.</p></section>
 
     <section class="panel c6"><h2>Momento del abandono</h2><p id="m-desc"></p><div id="g-momento"></div></section>
     <section class="panel c6"><h2 id="al-t">Alerta temprana</h2><p>La asistencia y la nota del primer parcial permiten marcar a mitad del primer semestre a los estudiantes de primer semestre con mayor riesgo.</p><div id="alerta"></div></section>
 
     <section class="panel c6"><h2>Características asociadas al riesgo</h2><p>Diferencia en la deserción frente al grupo de comparación, entre estudiantes de la misma carrera y cohorte, en puntos porcentuales.</p><div id="g-factores"></div></section>
-    <section class="panel c6"><h2>Indicador 14 de las carreras con modelo específico</h2><p>Promedio de todas las cohortes y de las dos más recientes, frente al estándar de cada modelo. <strong>Esta es la cifra con la que el CACES evalúa a la carrera</strong>; difiere de la tabla de carreras, que usa el Indicador 19 (control a dos años) solo con fines diagnósticos.</p><div class="tabla"><table id="t-i14"></table></div></section>
+    <section class="panel c6"><h2>Indicador 14 de las carreras con modelo específico</h2><p>Promedio de todas las cohortes y de las dos más recientes, frente al estándar de cada modelo. <strong>Esta es la cifra con la que el CACES evalúa a la carrera</strong>; difiere de la tabla de carreras, que usa el Indicador 19 (control a dos años) solo con fines diagnósticos.</p><div class="tabla" tabindex="0" role="region" aria-label="Tabla con desplazamiento"><table id="t-i14"></table></div></section>
 
     
   </div>
@@ -237,7 +238,7 @@ function alerta(){const A=D.alerta;if(!A){$('#alerta').innerHTML='<p class="nota
   $('#alerta').innerHTML=`<div class="dos">
    <div class="cifra"><span class="l">Con alerta</span><span class="n" style="color:var(--b-def)">${fmt(p1,0)} %</span><div class="barra-a"><span style="width:${p1}%;background:var(--b-def)"></span></div><span class="d">${ent(A.con_alerta.abandonan)} de ${ent(A.con_alerta.total)} abandonaron</span></div>
    <div class="cifra"><span class="l">Sin alerta</span><span class="n">${fmt(p2,0)} %</span><div class="barra-a"><span style="width:${p2}%;background:var(--azul)"></span></div><span class="d">${ent(A.sin_alerta.abandonan)} de ${ent(A.sin_alerta.total)} abandonaron</span></div></div>
-   <div class="tabla"><table><thead><tr><th>Si se acompaña al…</th><th class="num">Estudiantes por período</th><th class="num">De cada 10 priorizados, abandonaron</th><th class="num">% de los abandonos en el grupo priorizado</th></tr></thead><tbody>${A.capacidad.map(c=>`<tr><td>${c[0]} con mayor riesgo</td><td class="num">unos ${c[1]}</td><td class="num">${c[2]}</td><td class="num">${c[3]} %</td></tr>`).join('')}</tbody></table></div>
+   <div class="tabla" tabindex="0" role="region" aria-label="Tabla con desplazamiento"><table><thead><tr><th>Si se acompaña al…</th><th class="num">Estudiantes por período</th><th class="num">De cada 10 priorizados, abandonaron</th><th class="num">% de los abandonos en el grupo priorizado</th></tr></thead><tbody>${A.capacidad.map(c=>`<tr><td>${c[0]} con mayor riesgo</td><td class="num">unos ${c[1]}</td><td class="num">${c[2]}</td><td class="num">${c[3]} %</td></tr>`).join('')}</tbody></table></div>
    <p class="nota">Estudiantes de ${A.cohortes}. La alerta orienta el acompañamiento; ninguna decisión sobre un estudiante se toma solo con ella (LOPDP, art. 20).</p>`;
 }
 function gFactores(){const F=D.factores;if(!F){$('#g-factores').innerHTML='';return}
