@@ -1,30 +1,28 @@
 <title>Tablero de Deserción UTMACH</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
-/* Tablero institucional: franja de marca, filtros fijos arriba, resumen primero y detalle después. Tema claro único (sistema UTMACH/DTDA, auditado solo en claro). */
+/* Tablero institucional según el Manual de Identidad Visual Corporativa UTMACH (2015): azul Pantone 301, celeste 2925, rojo 185; cromática web 5.1.7 (#1A2746, #19457C, #A32126); Book Antiqua en titulares y Century Gothic/Verdana en texto web (5.1.4). Tema claro único. */
 :root{
   color-scheme:light;
-  --azul:#0C5E9A; --azul-texto:#0A4E80; --navy:#1F3465; --navy-2:#354774; --naranja:#F58037;
+  --azul:#065493; --azul-texto:#19457C; --celeste:#0090D4; --rojo:#E73741; --rojo-texto:#A32126; --navy:#1A2746; --navy-2:#3A4A68;
   --fondo:#F6F8FB; --papel:#FFFFFF; --linea:#DCE3EC; --tenue:#EEF2F7; --gris:#5B6B85;
-  --b-sat:#2E7D4F; --b-cuasi:#B8901A; --b-poco:#D9692B; --b-def:#C3313B;
-  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --b-sat:#00A44B; --b-cuasi:#C9A227; --b-poco:#E07B39; --b-def:#E73741;
+  --serif:"Book Antiqua","Palatino Linotype",Palatino,"Times New Roman",serif; --sans:"Century Gothic","CenturyGothic","Verdana",sans-serif;
 }
 *{box-sizing:border-box}
-body{background:var(--fondo);color:var(--navy);font:16px/1.5 var(--sans);margin:0}
-.franja{height:6px;background:linear-gradient(90deg,var(--azul) 0 78%,var(--naranja) 78% 100%)}
+body{background:var(--fondo);color:var(--navy);font:15px/1.55 var(--sans);margin:0}
+.franja{height:6px;background:linear-gradient(90deg,var(--navy) 0 70%,var(--azul-texto) 70% 90%,var(--rojo-texto) 90% 100%)}
 .cab{background:var(--papel);border-bottom:1px solid var(--linea)}
 .envoltura{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .cab .envoltura{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
-.cab img{height:34px;width:auto}
+.cab img{height:40px;width:auto;min-width:155px;margin:8px}
 .cab .unidad{font-size:.82rem;color:var(--navy-2);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
 main.envoltura{padding-block:24px 48px;display:grid;gap:24px}
 .kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--azul-texto);font-weight:700;display:flex;align-items:center;gap:8px}
-.kicker::before{content:"";width:18px;height:3px;background:var(--naranja);display:inline-block}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.15;margin:.3rem 0 .4rem;text-wrap:balance}
-h1 em{font-style:italic;font-weight:500;color:var(--azul-texto)}
-h2{font-family:var(--serif);font-weight:600;font-size:1.3rem;margin:0 0 .25rem;text-wrap:balance}
+.kicker::before{content:"";width:18px;height:3px;background:var(--rojo-texto);display:inline-block}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.15;margin:.3rem 0 .4rem;text-wrap:balance}
+h1 em{font-style:italic;font-weight:400;color:var(--azul-texto)}
+h2{font-family:var(--serif);font-weight:700;font-size:1.3rem;color:var(--azul-texto);padding-bottom:6px;border-bottom:2px solid var(--rojo-texto);margin:0 0 .25rem;text-wrap:balance}
 .sub{color:var(--navy-2);max-width:70ch;margin:0}
 .aviso{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.85rem;color:var(--gris);align-items:center}
 .etq{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--tenue);color:var(--navy);font-weight:600;font-size:.78rem}
@@ -37,11 +35,11 @@ input[type=search]{width:220px;max-width:100%}
 button,.boton{font:inherit;font-size:.88rem;font-weight:600;border-radius:8px;padding:7px 12px;border:1px solid var(--azul);background:var(--papel);color:var(--azul-texto);cursor:pointer}
 button.lleno{background:var(--azul);color:#fff}
 button:hover,.boton:hover{background:var(--tenue)} button.lleno:hover{background:var(--azul-texto)}
-:focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
+:focus-visible{outline:3px solid var(--celeste);outline-offset:2px}
 /* cifras */
 .cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .cifra{background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:14px 16px;display:grid;gap:4px;align-content:start}
-.cifra .n{font-family:var(--serif);font-size:2rem;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.cifra .n{font-family:var(--serif);font-size:2rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
 .cifra .l{font-size:.85rem;color:var(--navy-2)}
 .cifra .d{font-size:.8rem;color:var(--gris)}
 .principal{border-left:6px solid var(--b-def)}
@@ -59,11 +57,12 @@ main>.panel{grid-column:auto}
 .nota{font-size:.8rem;color:var(--gris)}
 svg{display:block;width:100%;height:auto;overflow:visible}
 svg text{fill:var(--navy-2);font-family:var(--sans);font-size:12px}
+.panel p,.sub{text-align:left}
 svg .valor{fill:var(--navy);font-weight:700}
 svg .halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .tabla{overflow-x:auto;border:1px solid var(--linea);border-radius:8px}
 table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
-th{background:var(--naranja);color:#fff;text-align:left;font-weight:700;padding:8px 10px;white-space:nowrap}
+th{background:var(--azul-texto);color:#fff;text-align:left;font-weight:700;padding:8px 10px;white-space:nowrap}
 th button{all:unset;cursor:pointer} th button:focus-visible{outline:2px solid #fff}
 td{padding:7px 10px;border-top:1px solid var(--linea);vertical-align:top}
 td.num,th.num{text-align:right}
