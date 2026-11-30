@@ -5,7 +5,7 @@
   "corte": "2026-2",
   "cohortes": "2020-1 a 2024-2",
   "fuente": "Diagnóstico de deserción de la DTDA, corte 2026-2 (cifras agregadas)",
-  "actualizado": "2026-11-26",
+  "actualizado": "2026-11-30",
   "version_contrato": 1,
   "nota": "Prototipo con cifras agregadas. No contiene datos personales. Para actualizar, reemplace este archivo con la misma estructura."
  },
@@ -718,5 +718,57 @@
   "Serie histórica de matrícula por período, nivel y modalidad (SIUTMACH)",
   "Semáforo por estudiante: requiere acceso al SIUTMACH y evaluación de impacto en protección de datos (LOPDP, art. 20)",
   "Motivo de retiro y contactos del acompañamiento: aún no se registran"
+ ],
+ "tendencia_periodos": [
+  "2020-2021",
+  "2024"
+ ],
+ "factores_nota": "El tipo de colegio (fiscal, particular o fiscomisional) no muestra diferencia.",
+ "alcance": [
+  [
+   "Diagnóstico histórico de la matrícula por período, facultad, carrera, nivel y modalidad",
+   "Parcial",
+   "Evaluados por facultad y carrera; falta la serie por período, nivel y modalidad (SIUTMACH)"
+  ],
+  [
+   "Número y porcentaje de deserción",
+   "Cubierto",
+   "Cifras de cabecera, facultades y carreras"
+  ],
+  [
+   "Deserción por cohortes",
+   "Cubierto",
+   "Gráfico por cohorte de ingreso"
+  ],
+  [
+   "Períodos y niveles críticos",
+   "Parcial",
+   "Momento del abandono (riesgo por semestre); falta el detalle por nivel"
+  ],
+  [
+   "Por carreras y modalidades",
+   "Parcial",
+   "Tabla de carreras e Indicador 14; la modalidad solo aparece como jornada en los factores"
+  ],
+  [
+   "Histórico comparativo",
+   "Cubierto",
+   "Cambio por facultad entre cohortes 2020-2021 y 2024"
+  ],
+  [
+   "Indicadores de riesgo",
+   "Cubierto",
+   "Características asociadas al riesgo y alerta de la semana 8"
+  ],
+  [
+   "Tablero con consulta, filtros, descarga y semáforo",
+   "Parcial",
+   "Este prototipo; el semáforo por estudiante requiere el SIUTMACH y la evaluación de impacto de la LOPDP"
+  ],
+  [
+   "Interoperabilidad con el SIUTMACH y actualización periódica",
+   "Pendiente",
+   "Requiere a la DTIC; el tablero ya lee un datos.json reemplazable"
+  ]
  ]
 }
